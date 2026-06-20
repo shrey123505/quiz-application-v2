@@ -1,41 +1,42 @@
 {% extends "base.html" %} {% block content %}
-<section class="dashboard">
-  <div class="hero glass">
-    <div>
+<section class="dashboard inside-page">
+  <div class="welcome-panel glass">
+    <div class="welcome-copy">
       <p class="eyebrow">Quiz Platform</p>
-      <h1>Hello, {{ session.get("username") }} 👋</h1>
-      <div class="feature-box glass">
-        <h3>🔥 Platform Highlights</h3>
-        <ul>
-          <li>✔ Leaderboard Ranking</li>
-          <li>✔ Secure Authentication</li>
-          <li>✔ Profile Analytics</li>
-        </ul>
-      </div>
+      <h1>Hello, {{ session.get("username") }}</h1>
       <p>
-        Select a category and start your quiz. Your performance history will be
-        saved automatically.
+        Choose a subject, complete a timed quiz, and track your progress from one
+        clean dashboard.
       </p>
+
+      <div class="quick-actions">
+        <a class="primary-btn" href="{{ url_for('main.leaderboard') }}">View Leaderboard</a>
+        <a class="secondary-btn" href="{{ url_for('main.profile') }}">Open Profile</a>
+      </div>
+    </div>
+
+    <div class="welcome-stats">
+      <div class="stat-tile">
+        <span>Total Quizzes</span>
+        <strong>{{ stats.total_quiz if stats else 0 }}</strong>
+      </div>
+      <div class="stat-tile">
+        <span>Average Score</span>
+        <strong>{{ stats.avg_score | round(2) if stats and stats.avg_score else 0 }}</strong>
+      </div>
+      <div class="stat-tile">
+        <span>Best Score</span>
+        <strong>{{ stats.best_score if stats and stats.best_score else 0 }}</strong>
+      </div>
     </div>
   </div>
 
-  <h2 class="section-title">Choose Quiz Category</h2>
-
-  <div style="margin: 20px 0">
-    <a href="/leaderboard">
-      <button
-        style="
-          padding: 12px 20px;
-          background: #4caf50;
-          color: white;
-          border: none;
-          border-radius: 8px;
-          cursor: pointer;
-        "
-      >
-        🏆 View Leaderboard
-      </button>
-    </a>
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Subjects</p>
+      <h2>Choose Quiz Category</h2>
+    </div>
+    <p>Each quiz has 10 subject questions and a 5 minute timer.</p>
   </div>
 
   <div class="category-grid">
@@ -44,68 +45,50 @@
       class="category-card glass"
       href="{{ url_for('main.quiz', category=category) }}"
     >
-      <div class="category-icon">
-        {% if category == "Programming" %}💻 {% elif category == "General
-        Knowledge" %}🌍 {% elif category == "Aptitude" %}🧠 {% else %}🚀 {%
-        endif %}
+      <div>
+        <div class="category-icon">{{ category[:2] }}</div>
+        <h3>{{ category }}</h3>
+        <p>Start a timed quiz and test your knowledge.</p>
       </div>
-      <h3>{{ category }}</h3>
-      <p>Start a timed quiz and test your knowledge.</p>
-      <span>Start Quiz →</span>
+      <span class="start-btn">Start Quiz -></span>
     </a>
     {% endfor %}
   </div>
 
-  <h2 class="section-title">Recent Performance</h2>
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Performance</p>
+      <h2>Recent Performance</h2>
+    </div>
+  </div>
 
-  <div class="history-card glass">
+  <div class="history-card glass data-card">
     {% if history %}
-    <table>
-      <thead>
-        <tr>
-          <th>Category</th>
-          <th>Score</th>
-          <th>Percentage</th>
-          <th>Date</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for item in history %}
-        <tr>
-          <td>{{ item["category"] }}</td>
-          <td>{{ item["score"] }}/{{ item["total"] }}</td>
-          <td>{{ item["percentage"] }}%</td>
-          <td>{{ item["created_at"] }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Score</th>
+            <th>Percentage</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in history %}
+          <tr>
+            <td><strong>{{ item["category"] }}</strong></td>
+            <td>{{ item["score"] }}/{{ item["total"] }}</td>
+            <td>{{ item["percentage"] }}%</td>
+            <td>{{ item["created_at"] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
     {% else %}
     <p class="empty">No quiz history yet. Start your first quiz now.</p>
     {% endif %}
   </div>
 </section>
 {% endblock %}
-
-<a href="/leaderboard">
-  <button>View Leaderboard</button>
-</a>
-
-<a href="/leaderboard">
-  <button style="padding: 10px">🏆 Leaderboard</button>
-</a>
-
-<a href="/profile">
-  <button
-    style="
-      padding: 10px;
-      margin-left: 10px;
-      background: #2196f3;
-      color: white;
-      border: none;
-      border-radius: 8px;
-    "
-  >
-    👤 Profile
-  </button>
-</a>

@@ -1,28 +1,37 @@
 {% extends "base.html" %} {% block content %}
-<div class="auth-container">
-  <div class="auth-card glass">
-    <h2 style="text-align: center">👤 Profile</h2>
+<section class="inside-page profile-page">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Account</p>
+      <h1>Your Profile</h1>
+    </div>
+    <a class="secondary-btn" href="{{ url_for('main.dashboard') }}">Back to Dashboard</a>
+  </div>
 
-    <div style="margin-top: 20px">
-      <p><strong>Username:</strong> {{ user["username"] }}</p>
-      <p><strong>Email:</strong> {{ user["email"] }}</p>
+  <div class="profile-grid">
+    <div class="profile-card glass">
+      <div class="profile-avatar">{{ user["username"][0] | upper }}</div>
+      <h2>{{ user["username"] }}</h2>
+      <p>{{ user["email"] }}</p>
+      <span class="profile-badge">Verified learner</span>
     </div>
 
-    <hr style="margin: 20px 0" />
-
-    <div>
-      <p><strong>Total Quizzes:</strong> {{ stats.total_quiz }}</p>
-      <p>
-        <strong>Average Score:</strong>
-        {{ stats.avg_score | round(2) if stats.avg_score else 0 }}
+    <div class="profile-card glass">
+      <p class="eyebrow">Analytics</p>
+      <div class="profile-stats">
+        <div class="stat-tile">
+          <span>Total Quizzes</span>
+          <strong>{{ stats.total_quiz }}</strong>
+        </div>
+        <div class="stat-tile">
+          <span>Average Score</span>
+          <strong>{{ stats.avg_score | round(2) if stats.avg_score else 0 }}</strong>
+        </div>
+      </div>
+      <p class="profile-note">
+        Keep taking quizzes to improve your leaderboard position and average score.
       </p>
     </div>
-
-    <div style="text-align: center; margin-top: 20px">
-      <a href="/dashboard">
-        <button class="primary-btn">⬅ Back</button>
-      </a>
-    </div>
   </div>
-</div>
+</section>
 {% endblock %}

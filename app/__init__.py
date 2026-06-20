@@ -1,10 +1,16 @@
+import os
 from flask import Flask
 from .database import init_db
 
 def create_app():
     app = Flask(__name__)
-    app.config["SECRET_KEY"] = "change-this-secret-key-in-production"
-    app.config["DATABASE"] = "quiz_app.db"
+    app.config["SECRET_KEY"] = os.environ.get(
+        "SECRET_KEY",
+        "change-this-secret-key-in-production"
+    )
+    app.config["DATABASE"] = os.environ.get("DATABASE", "quiz_app.db")
+    app.config["GOOGLE_CLIENT_ID"] = os.environ.get("GOOGLE_CLIENT_ID")
+    app.config["GOOGLE_CLIENT_SECRET"] = os.environ.get("GOOGLE_CLIENT_SECRET")
 
     from .routes import main
     app.register_blueprint(main)

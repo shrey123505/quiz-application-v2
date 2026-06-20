@@ -1,71 +1,66 @@
 {% extends "base.html" %} {% block content %}
-<div class="auth-container">
-  <div class="auth-card glass">
-    <h2 style="text-align: center">🏆 Leaderboard</h2>
-
-    <input
-      type="text"
-      id="searchInput"
-      placeholder="Search user..."
-      style="
-        width: 100%;
-        padding: 10px;
-        margin: 15px 0;
-        border-radius: 8px;
-        border: none;
-      "
-    />
-
-    <table
-      id="leaderboardTable"
-      style="
-        width: 100%;
-        margin-top: 20px;
-        border-collapse: collapse;
-        text-align: center;
-      "
-    >
-      <tr style="background: rgba(255, 255, 255, 0.1)">
-        <th style="padding: 10px">Rank</th>
-        <th>User</th>
-        <th>Score</th>
-      </tr>
-
-      {% for user in users %}
-      <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1)">
-        <td style="padding: 10px">{{ loop.index }}</td>
-        <td>{{ user.username }}</td>
-        <td>{{ user.score }}</td>
-      </tr>
-      {% endfor %}
-    </table>
-
-    <div style="text-align: center; margin-top: 20px">
-      <a href="/dashboard">
-        <button class="primary-btn">⬅ Back</button>
-      </a>
+<section class="inside-page leaderboard-page">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Ranking</p>
+      <h1>Leaderboard</h1>
     </div>
+    <a class="secondary-btn" href="{{ url_for('main.dashboard') }}">Back to Dashboard</a>
   </div>
-</div>
+
+  <div class="leaderboard-card glass">
+    <div class="leaderboard-toolbar">
+      <div>
+        <h2>Top Performers</h2>
+        <p>Search users and compare best quiz scores.</p>
+      </div>
+      <input type="text" id="searchInput" placeholder="Search user..." />
+    </div>
+
+    {% if users %}
+    <div class="table-wrap">
+      <table id="leaderboardTable">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>User</th>
+            <th>Best Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+          <tr>
+            <td><span class="rank-pill">{{ loop.index }}</span></td>
+            <td><strong>{{ user.username }}</strong></td>
+            <td>{{ user.score }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty">No leaderboard data yet. Complete a quiz to appear here.</p>
+    {% endif %}
+  </div>
+</section>
 {% endblock %}
 
 {% block scripts %}
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    document
-      .getElementById("searchInput")
-      .addEventListener("keyup", function () {
-        let value = this.value.toLowerCase();
-        let rows = document.querySelectorAll("#leaderboardTable tr");
+    const input = document.getElementById("searchInput");
+    const table = document.getElementById("leaderboardTable");
+    if (!input || !table) return;
 
-        rows.forEach((row, index) => {
-          if (index === 0) return;
+    input.addEventListener("keyup", function () {
+      const value = this.value.toLowerCase();
+      const rows = table.querySelectorAll("tbody tr");
 
-          let username = row.children[1].textContent.toLowerCase();
-
-          row.style.display = username.includes(value) ? "" : "none";
-        });
+      rows.forEach((row) => {
+        const username = row.children[1].textContent.toLowerCase();
+        row.style.display = username.includes(value) ? "" : "none";
       });
+    });
   });
 </script>
 {% endblock %}

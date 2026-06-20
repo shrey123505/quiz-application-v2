@@ -6,6 +6,13 @@
       <p>Join Quiz-App and track your performance.</p>
     </div>
 
+    <a href="{{ url_for('main.google_login') }}" class="google-btn">
+      <span class="google-icon">G</span>
+      Sign up with Google
+    </a>
+
+    <div class="auth-divider"><span>or create with email</span></div>
+
     <form method="POST" class="form" onsubmit="return validateRegister();">
       <label>Username</label>
       <input

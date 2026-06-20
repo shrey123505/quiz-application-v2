@@ -6,6 +6,13 @@
       <p>Login and continue your quiz journey.</p>
     </div>
 
+    <a href="{{ url_for('main.google_login') }}" class="google-btn">
+      <span class="google-icon">G</span>
+      Continue with Google
+    </a>
+
+    <div class="auth-divider"><span>or login with password</span></div>
+
     <form method="POST" class="form" onsubmit="return validateLogin();">
       <label>Username or Email</label>
       <input

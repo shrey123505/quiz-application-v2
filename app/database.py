@@ -54,12 +54,31 @@ def init_db():
         )
     """)
 
+    migrate_users_for_google_auth(db)
+
     count = db.execute("SELECT COUNT(*) AS total FROM questions").fetchone()["total"]
 
     if count == 0:
         seed_questions(db)
 
     db.commit()
+
+def migrate_users_for_google_auth(db):
+    """Add Google OAuth columns to older local databases."""
+    columns = {
+        row["name"]
+        for row in db.execute("PRAGMA table_info(users)").fetchall()
+    }
+
+    if "google_id" not in columns:
+        db.execute("ALTER TABLE users ADD COLUMN google_id TEXT")
+
+    if "auth_provider" not in columns:
+        db.execute("ALTER TABLE users ADD COLUMN auth_provider TEXT DEFAULT 'local'")
+
+    db.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_google_id ON users(google_id)"
+    )
 
 def seed_questions(db):
     """Insert starter questions for all quiz categories."""

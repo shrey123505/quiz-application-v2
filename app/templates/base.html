@@ -26,32 +26,29 @@
 
       {% if session.get("user_id") %}
       <div class="nav-right">
-        <a href="/profile" style="text-decoration: none">
-          <div
-            style="
-              width: 38px;
-              height: 38px;
-              border-radius: 50%;
-              background: linear-gradient(135deg, #2196f3, #00bcd4);
-              color: white;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              font-weight: bold;
-              font-size: 16px;
-              cursor: pointer;
-            "
-          >
-            {{ session.get("username")[0] | upper }}
+        <a href="{{ url_for('main.profile') }}" class="nav-avatar" aria-label="Open profile">
+          {{ session.get("username")[0] | upper }}
+        </a>
+
+        <details class="nav-menu">
+          <summary class="hamburger-btn" aria-label="Open navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </summary>
+
+          <div class="nav-dropdown">
+            <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.leaderboard') }}">Leaderboard</a>
+            <a href="{{ url_for('main.profile') }}">Profile</a>
+            <a
+              href="{{ url_for('main.logout') }}"
+              onclick="return confirm('Are you sure you want to logout?');"
+            >
+              Logout
+            </a>
           </div>
-        </a>
-        <a
-          href="{{ url_for('main.logout') }}"
-          class="nav-link"
-          onclick="return confirm('Are you sure you want to logout?');"
-        >
-          Logout
-        </a>
+        </details>
       </div>
       {% endif %}
     </nav>
