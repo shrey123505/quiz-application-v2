@@ -4,6 +4,8 @@ from .database import init_db
 
 def create_app():
     app = Flask(__name__)
+    from werkzeug.middleware.proxy_fix import ProxyFix
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
     app.config["SECRET_KEY"] = os.environ.get(
         "SECRET_KEY",
         "change-this-secret-key-in-production"
