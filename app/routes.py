@@ -52,6 +52,7 @@ def unique_google_username(db, preferred_name, email):
 
 def login_user(user, message="Login successful."):
     session.clear()
+    session.permanent = True
     session["user_id"] = user["id"]
     session["username"] = user["username"]
     flash(message, "success")
